@@ -1,7 +1,7 @@
 // Decision 13: rules a tool can check are lint rules. These tests prove each rule fires, by linting
 // a small snippet that breaks it. The snippets are never written to disk.
 import { ESLint } from 'eslint';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 // The project's own config, with the snippets' made up paths let into the type checker.
 const eslint = new ESLint({
@@ -35,6 +35,15 @@ const lint = async (filePath: string, code: string) => {
   expect(messages.filter((m) => m.fatal)).toEqual([]);
   return messages;
 };
+
+// ESLint's first call loads the config and the type checker: about a second on a quiet machine,
+// fifteen on a busy one, which is past a test's five. It is paid here once, with room, so each
+// test times its rule and not the start up. The path is one a test below uses: the type checker
+// takes at most 8 made up paths, and the tests already use 8.
+const START_UP_MS = 60_000;
+beforeAll(async () => {
+  await lint('tests/mocking.test.ts', "import { it } from 'vitest';\nit.todo('warms up');\n");
+}, START_UP_MS);
 
 describe('no mocks (decision 2)', () => {
   it('fails a test that uses vi.fn, vi.spyOn or vi.mock', async () => {
