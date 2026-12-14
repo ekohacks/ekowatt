@@ -23,6 +23,12 @@ describe('the agent file has a budget (decision 14)', () => {
     );
   });
 
+  it('lets a file of exactly its budget', () => {
+    const text = Array.from({ length: BUDGET_WORDS }, () => 'word').join(' ');
+
+    expect(overBudget(text)).toBeUndefined();
+  });
+
   it('lets AGENTS.md as it stands', () => {
     expect(overBudget(readFileSync('AGENTS.md', 'utf8'))).toBeUndefined();
   });
