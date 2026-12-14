@@ -113,6 +113,16 @@ Why: every line in the agent file is read in every session and competes with the
 
 Cost: more ESLint configuration (`no-restricted-syntax`, `no-restricted-imports`), and error messages written to teach, since a learner may meet the rule before reading why.
 
+## 14. The agent file has a budget of 250 words
+
+13 December 2026. Agreed.
+
+`AGENTS.md` holds at most 250 words, counted as `wc -w` counts them. A test checks it, so `npm run check` fails when the file is over. A full file cannot grow: a new line means removing one, or moving its rule into a tool (decision 13).
+
+Why: the file went from 105 words to 435 in three commits on 20 November 2026, before decision 13 cut it to 217. Only attention stops that happening again. The budget is in words because the file's bullets are long lines: the text could double and the line count would not move. It is 250 because the file holds 210 words in 8 bullets today, about 26 a bullet, which leaves room for one more rule before something has to leave. The idea comes from a client project that caps every guide in its repository.
+
+Cost: one more test to keep. The number is a judgement with no measurement behind it, and changing it takes a new decision. A file under budget can still hold a line a tool could check. A long link counts as one word.
+
 ## The plan
 
 | Step | What                                                                                                                                            | Decision |
