@@ -1,6 +1,11 @@
 # Teaching from ekowatt
 
-ekowatt is built one committed step at a time, so its history is a course. Each module below is one or two commits: learners read the failing tests, write the green themselves with AI completion off, then compare with the commit.
+ekowatt is built one committed step at a time, so its history is a course. Each module below is one or two commits, and a module is learnt in one of two ways (decision 15).
+
+- **Its commits exist** (modules 1 and 2, and the flat tariff of module 6): learners read the failing tests, write the green themselves with AI completion off, then compare with the commit.
+- **Its commits do not exist yet** (module 3 onwards): learners make them. In pairs, they write the failing test themselves. The change that passes it may come from a coding agent steered by context engineering; they read the diff and run `npm run check` before committing to `staging`.
+
+Before either, a learner spends a week on vim and working from the keyboard alone.
 
 | Module                              | What learners practise                                                             | Algorithm or pattern behind it                                                                                          | Commits to work from                 | Katas  |
 | ----------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------ |
