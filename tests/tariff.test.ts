@@ -72,4 +72,9 @@ describe('chargeReadings', () => {
     expect(() => chargeReadings([0.37], PRICE)).toThrow(RangeError);
     expect(() => chargeReadings([370], 209.5)).toThrow(RangeError);
   });
+
+  it('refuses negative energy or a negative price', () => {
+    expect(() => chargeReadings([-1], PRICE)).toThrow(RangeError);
+    expect(() => chargeReadings([370], -1)).toThrow(RangeError);
+  });
 });
