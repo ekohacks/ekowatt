@@ -106,8 +106,15 @@ Every term the code, the tests and the docs use, in plain words. A step that int
 - **Fold.** Walking a list once and carrying one running value, such as a total, from item to item.
 - **Sliding window, knapsack.** Two harder optimisation shapes: the best unbroken run of slots, and the best choice of items under a limit when each has its own weight and value.
 
+## Working together
+
+- **Pairing.** Two people on one piece of work at one keyboard or one shared terminal: the driver types, the navigator thinks ahead and reviews, and they swap often.
+- **Staging branch.** The branch, `staging`, where the learners commit each checked step during the day (decision 15).
+- **Evening integration.** The daily call where the owner and the learners read the day's commits on `staging`, run the check and merge them into `main`.
+
 ## Working with agents
 
+- **Context engineering.** Choosing what a coding agent is given to work from, so that it writes the right code the first time: in ekowatt the agent file, the decisions, the glossary, the lint rules and the failing test (decision 15). The harness does the same job for the agent ekowatt ships.
 - **Agent file.** Instructions a coding agent reads at the start of every session. Other agents read `AGENTS.md`. Claude Code reads `CLAUDE.md`, and reads `AGENTS.md` only when no `CLAUDE.md` sits in the folder it starts in or any folder above. ekowatt keeps its rules in `AGENTS.md` and its `CLAUDE.md` imports it, so the rules load whatever sits above the repo. `/context all` lists the files a session loaded.
 - **Budget (agent file).** The most words `AGENTS.md` may hold: 250, as `wc -w` counts them, checked by a test (decision 14). A full file cannot grow, so a new line means removing one or moving its rule into a tool.
 - **Import (`@path`).** A line in `CLAUDE.md` such as `@AGENTS.md` that pulls another file's text in as if it were written there.

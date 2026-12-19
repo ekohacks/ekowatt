@@ -123,6 +123,22 @@ Why: the file went from 105 words to 435 in three commits on 20 November 2026, b
 
 Cost: one more test to keep. The number is a judgement with no measurement behind it, and changing it takes a new decision. A file under budget can still hold a line a tool could check. A long link counts as one word.
 
+## 15. ekowatt is run as a free training, with the AI on for plan steps and off for katas
+
+19 December 2026. Agreed.
+
+ekowatt is taught as a free training under the EkoHacks name, run by the owner, starting with four learners working as two pairs. They build the remaining steps of the plan below, and learn Testing Without Mocks (decision 2) by doing so.
+
+- **Week one, vim and no mouse.** The team works in the terminal, in vim, from the keyboard alone, so that pairing looks the same on every machine. Each learner has one week to learn this before starting on the plan. The week ends with kata 01 done on a call, in vim, with no mouse and no AI: the learner has to move, edit, save, run the tests and commit from the keyboard. Speed is not judged.
+- **Plan steps, AI on.** The learner writes the failing test themselves. The change that passes it may come from a coding agent, steered by context engineering: the agent file, the decisions, the glossary, the lint rules and the failing test are what the agent works from. The learner reads the diff and runs `npm run check` before anything is committed.
+- **Katas, AI off.** Each kata is done cold in 15 minutes with AI completion off, as the katas README says. They show that the learner can still think when the tool is gone.
+- **Where the work goes.** The learners work in two pairs: one drives, one navigates, and they swap often, so the code is reviewed as it is written. Each pair takes a different step of the plan. Both commit each small step to the `staging` branch, with `npm run check` run first, and pull the other pair's commits before starting the next step. Risky work may start on a feature branch, which joins `staging` the same day. Every evening the owner and the learners integrate `staging` into `main` together, on a call: they read the day's commits, run the check and merge. Nothing waits on a pull request. Kata answers stay on `solutions/<name>` (decision 11). This widens decision 5, where the owner made every commit.
+- **Job preparation.** The owner works with each learner on finding a job: the CV, the applications and interview practice, with the work done here as the evidence. No job is promised.
+
+Why: the repository is already a course (`docs/curriculum.md`), but only its first modules have commits to learn from, and those are learnt with the AI off. The later modules have no commits yet, so the learner makes them, and making them with an agent is the skill the course sets out to teach. Writing the test first keeps the judgement with the learner, whoever writes the code. Pairing and integrating every day follow James Shore's practice in The Art of Agile Development, where the pair is the review and no branch lives longer than a day; `staging` is our addition, so that `main` only ever holds what the owner has read with the learners. Each learner leaves with public work to show; EkoHacks gains developers trained in its way of working, or their account of the training.
+
+Cost: the owner's time, unpaid, on review and on job preparation, with no end date and no measures of success set yet. A week passes before a learner writes any of ekowatt, and a learner who knows another editor well is slower for a while. Four learners do two steps at a time, not four, and two pairs on one branch must keep pulling each other's work or it drifts apart. The evening call has five people to find a time for. `main` is up to a day behind `staging`, and an evening the owner misses leaves the next day's work on top of commits nobody has integrated. With the AI on, a learner can pass a step without understanding it; the katas and the owner's review are the only checks on that.
+
 ## The plan
 
 | Step | What                                                                                                                                            | Decision |
