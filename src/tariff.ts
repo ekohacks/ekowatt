@@ -15,14 +15,14 @@ export function chargeReadings(
   koboPerKWh: number,
   carriedIn = 0,
 ): Charge[] {
-  if (!Number.isInteger(koboPerKWh)) {
-    throw new RangeError('price must be whole kobo per kWh');
+  if (!Number.isInteger(koboPerKWh) || koboPerKWh < 0) {
+    throw new RangeError('price must be a whole, non-negative number of kobo per kWh');
   }
   // The remainder outlives each reading: what one charge leaves behind starts the next.
   let carried = carriedIn;
   return whs.map((wh) => {
-    if (!Number.isInteger(wh)) {
-      throw new RangeError('energy must be whole watt hours');
+    if (!Number.isInteger(wh) || wh < 0) {
+      throw new RangeError('energy must be a whole, non-negative number of watt hours');
     }
     const thousandthsOfKobo = wh * koboPerKWh + carried;
     carried = thousandthsOfKobo % WATT_HOURS_PER_KWH;
