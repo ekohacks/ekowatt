@@ -109,7 +109,12 @@ Every term the code, the tests and the docs use, in plain words. A step that int
 ## Working together
 
 - **Pairing.** Two people on one piece of work at one keyboard or one shared terminal: the driver types, the navigator thinks ahead and reviews, and they swap often.
-- **Staging branch.** The branch, `staging`, where the learners commit each checked step during the day (decision 15).
+- **EkoHacks Dojo.** The EkoHacks platform at dojo.ekohacks.com that turns work in a connected GitHub repository (pull requests, builds, pairing) into XP, ranks and delivery measures. ekowatt is connected to it (decision 16).
+- **Cohort, squad.** The Dojo's names for one intake of learners and for a team inside it. The training is one cohort with one squad.
+- **XP.** Experience points: what the Dojo pays for a merged pull request, a paired one or a green build.
+- **Step.** One small change, committed on its own: a failing test, the change that passes it, or a refactor (decision 5). Not to be confused with a step of the plan, which is a whole piece of ekowatt such as the `ReadingQueue` wrapper and takes many steps.
+- **Step pull request.** The small pull request a pair opens into `staging` for one failing test and the change that passes it, two commits, and merges at once.
+- **Staging branch.** The branch, `staging`, that collects the day's steps, each merged through a step pull request (decisions 15 and 16).
 - **Evening integration.** The daily call where the owner and the learners read the day's commits on `staging`, run the check and merge them into `main`.
 
 ## Working with agents

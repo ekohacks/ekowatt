@@ -139,6 +139,22 @@ Why: the repository is already a course (`docs/curriculum.md`), but only its fir
 
 Cost: the owner's time, unpaid, on review and on job preparation, with no end date and no measures of success set yet. A week passes before a learner writes any of ekowatt, and a learner who knows another editor well is slower for a while. Four learners do two steps at a time, not four, and two pairs on one branch must keep pulling each other's work or it drifts apart. The evening call has five people to find a time for. `main` is up to a day behind `staging`, and an evening the owner misses leaves the next day's work on top of commits nobody has integrated. With the AI on, a learner can pass a step without understanding it; the katas and the owner's review are the only checks on that.
 
+## 16. The EkoHacks Dojo measures the training, through a small pull request for each step
+
+21 December 2026. Agreed.
+
+The ekowatt repository is connected to the EkoHacks Dojo (dojo.ekohacks.com) as one cohort with one squad, and each learner signs in there with their GitHub account. Git is a prerequisite of the training, not something it teaches. This replaces the part of decision 15 that had the learners commit straight to `staging` with no pull requests.
+
+- **A pull request for each test and its change.** A failing test and the change that passes it are two steps in the sense of decision 5, each its own commit. Together they are the smallest piece of working behaviour, and that pair of commits is what a step pull request holds. It is made on a short branch and pushed once it is green, both commits together. The pair opens a pull request into `staging` and merges it at once. Nobody else reviews it: the pair is the review, and nothing waits.
+- **Who paired is written in the pull request.** Its description names each partner on a line of the form `Co-authored-by: Name <username@users.noreply.github.com>`, with the partner's GitHub username. The learners take turns to open the pull request and to host the shared terminal.
+- **The evening integration is a plain merge.** The owner and the learners still merge `staging` into `main` on a call every evening, without a pull request, so no work is counted twice.
+- **The team may be five.** Five do not divide into pairs, so each day one group has three people, and the groups change so that nobody is always the third.
+- **What the Dojo is used for.** The owner reads it to see who has gone quiet, whether the build stays green and whether everyone is pairing, and offers help. It is not used to rank one learner against another.
+
+Why: decision 15 set no measures of success, and the Dojo measures exactly this kind of work from the repository itself. Its code pays for small, paired pull requests: it reads co-authors only from a pull request's description, and only in the email form above, and it credits a green build to the author of the last commit pushed. Committing straight to `staging` would have earned a learner almost nothing and shown the owner little. A red commit pushed alone is recorded as a broken build, which is why a step is pushed whole. Pull requests are also what most employers use, so the learners practise them for the job search.
+
+Cost: three more commands on every step. A pull request merged by its own authors looks like a review and is not one. A score can bend how people work, which James Shore warns against, so the rule above on what the Dojo is used for has to be kept. The opener of a pull request earns more than a partner, and whoever hosts the terminal earns every green build, so turns must really be taken. The check has to run on every pull request before any of this works.
+
 ## The plan
 
 | Step | What                                                                                                                                            | Decision |
