@@ -116,6 +116,12 @@ Every term the code, the tests and the docs use, in plain words. A step that int
 - **Step pull request.** The small pull request a pair opens into `staging` for one failing test and the change that passes it, two commits, and merges at once.
 - **Staging branch.** The branch, `staging`, that collects the day's steps, each merged through a step pull request (decisions 15 and 16).
 - **Evening integration.** The daily call where the owner and the learners read the day's commits on `staging`, run the check and merge them into `main`.
+- **Git hook.** A script Git runs at a fixed point, such as before a commit or a push. If it fails, Git stops (decision 17). `--no-verify` skips it.
+- **Pre-commit hook, commit-msg hook, pre-push hook.** The hooks ekowatt uses: before a commit is made, once its message is written, and before a push.
+- **Husky.** The tool that keeps ekowatt's hooks in `.husky/`, under version control, and installs them on `npm install`.
+- **lint-staged.** A tool that runs ESLint and Prettier on the staged files only, so the pre-commit hook stays fast.
+- **commitlint.** A tool that checks a commit message against a set of rules, here Conventional Commits.
+- **Conventional Commits.** A commit subject that starts with its type, such as `feat:`, `test:`, `docs:`, `chore:` or `refactor:`, then says what changed.
 
 ## Working with agents
 

@@ -155,6 +155,16 @@ Why: decision 15 set no measures of success, and the Dojo measures exactly this 
 
 Cost: three more commands on every step. A pull request merged by its own authors looks like a review and is not one. A score can bend how people work, which James Shore warns against, so the rule above on what the Dojo is used for has to be kept. The opener of a pull request earns more than a partner, and whoever hosts the terminal earns every green build, so turns must really be taken. The check has to run on every pull request before any of this works.
 
+## 17. Git hooks run the checks, through Husky
+
+28 December 2026. Agreed.
+
+Git hooks, kept in `.husky/` and installed by `npm install` through the `prepare` script, run the checks before work leaves a learner's machine. Before a commit, `lint-staged` runs ESLint and Prettier on the staged files only. On the message, commitlint holds the subject to Conventional Commits, which ekowatt already writes. Before a push, `npm run check` runs in full. No hook runs the tests before a commit, because decision 5 commits failing tests on purpose. Once the pre-push hook runs the check, the agent file's line about running it is shortened (decision 13).
+
+Why: from decision 16 on, each pair pushes a step to a branch and merges it into `staging`, and a red push is recorded as a broken build. A hook fails for the agent, a learner or the owner alike, which is decision 13's reason for lint rules carried one step further. Running the tests before the push, not the commit, lets a failing test be committed and its passing change follow before anything is shared; a push with only the failing test on top is refused, so `staging` is never left failing. The set up matches the owner's other projects, so it is already known.
+
+Cost: four dev dependencies, `husky`, `lint-staged`, `@commitlint/cli` and `@commitlint/config-conventional`. Hooks only run on a machine where `npm install` has run, and `--no-verify` skips them, so the evening integration (decision 15) is still the real check. A push waits for the whole check.
+
 ## The plan
 
 | Step | What                                                                                                                                            | Decision |
