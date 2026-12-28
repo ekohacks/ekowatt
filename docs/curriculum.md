@@ -3,7 +3,7 @@
 ekowatt is built one committed step at a time, so its history is a course. Each module below is one or two commits, and a module is learnt in one of two ways (decision 15).
 
 - **Its commits exist** (modules 1 and 2, and the flat tariff of module 6): learners read the failing tests, write the green themselves with AI completion off, then compare with the commit.
-- **Its commits do not exist yet** (module 3 onwards): learners make them. In pairs, they write the failing test themselves. The change that passes it may come from a coding agent steered by context engineering; they read the diff and run `npm run check` before committing to `staging`.
+- **Its commits do not exist yet** (module 3 onwards): learners make them. In pairs, they write the failing test themselves. The change that passes it may come from a coding agent steered by context engineering; they read the diff and run `npm run check`. Each test and its change goes into `staging` as a step pull request (decision 16).
 
 Before either, a learner spends a week on vim and working from the keyboard alone.
 
@@ -25,6 +25,25 @@ Katas 04 (cheapest slots) and 07 (charge when supplied) practise **greedy select
 Naming the algorithm matters as much as writing it. "This is merge intervals, sort then sweep" tells a reviewer or an interviewer that you recognised the shape before writing a line.
 
 Each module ends with a 15 minute timed kata on the same idea, done cold in a blank file.
+
+## Timetable
+
+The training starts in January 2027. This is a first plan for twelve weeks, at about ten hours a week for each learner. It is a plan and not a promise: it is looked at again at the end of week 6, and it moves when the work shows it should.
+
+| Week  | Modules | What the team does                                                                                                                                                       | Katas, AI off |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| 1     | 1, 2    | Neovim, no mouse, no AI. Learners read the failing tests of modules 1 and 2 and write the green themselves. The week ends with a call where each learner solves kata 01. | 01            |
+| 2     | 6       | First step pull requests, on the flat tariff. The team builds the continuous integration together, so every later push is checked. The coding agent is introduced.       | 02            |
+| 3, 4  | 3, 4    | `ReadingQueue`: the first Infrastructure Wrapper, then redelivery and reordering. A decision on Docker comes first, for the narrow integration test.                     | 06            |
+| 5     | 5       | `Clock`: time as infrastructure, midnight and band edges.                                                                                                                | 03, 05        |
+| 6     | 6       | Supply bands and the rounding rule. The week ends with a look back at the plan.                                                                                          | 01, again     |
+| 7     | 7       | The prepaid ledger.                                                                                                                                                      | 06, again     |
+| 8     | 8       | `MeterToCash`: the A-Frame and the Logic Sandwich.                                                                                                                       | 04            |
+| 9, 10 | 9       | Queries, `LlmClient` and the agent.                                                                                                                                      | 07            |
+| 11    | 10      | The MCP server.                                                                                                                                                          | 08            |
+| 12    |         | A read only trial on one household, from a log kept by hand. Job preparation: each learner writes up what they built.                                                    | 09            |
+
+From week 2 the team works in pairs that change, and `staging` is merged into `main` on a call each evening (decisions 15 and 16).
 
 ## What you gain
 
