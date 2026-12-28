@@ -139,6 +139,16 @@ Why: the repository is already a course (`docs/curriculum.md`), but only its fir
 
 Cost: the owner's time, unpaid, on review and on job preparation, with no end date and no measures of success set yet. A week passes before a learner writes any of ekowatt, and a learner who knows another editor well is slower for a while. Four learners do two steps at a time, not four, and two pairs on one branch must keep pulling each other's work or it drifts apart. The evening call has five people to find a time for. `main` is up to a day behind `staging`, and an evening the owner misses leaves the next day's work on top of commits nobody has integrated. With the AI on, a learner can pass a step without understanding it; the katas and the owner's review are the only checks on that.
 
+## 16. Git hooks run the checks, through Husky
+
+28 December 2026. Proposed.
+
+Git hooks, kept in `.husky/` and installed by `npm install` through the `prepare` script, run the checks before work leaves a learner's machine. Before a commit, `lint-staged` runs ESLint and Prettier on the staged files only. On the message, commitlint holds the subject to Conventional Commits, which ekowatt already writes. Before a push, `npm run check` runs in full. No hook runs the tests before a commit, because decision 5 commits failing tests on purpose. Once the pre-push hook runs the check, the agent file's line about running it is shortened (decision 13).
+
+Why: from decision 15 on, four learners commit to `staging`, and a broken push stops the other pair. A hook fails for the agent, a learner or the owner alike, which is decision 13's reason for lint rules carried one step further. Running the tests before the push, not the commit, lets a failing test be committed and its passing change follow before anything is shared; a push with only the failing test on top is refused, so `staging` is never left failing. The set up matches the owner's other projects, so it is already known.
+
+Cost: four dev dependencies, `husky`, `lint-staged`, `@commitlint/cli` and `@commitlint/config-conventional`. Hooks only run on a machine where `npm install` has run, and `--no-verify` skips them, so the evening integration (decision 15) is still the real check. A push waits for the whole check.
+
 ## The plan
 
 | Step | What                                                                                                                                            | Decision |
