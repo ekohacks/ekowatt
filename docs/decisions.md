@@ -141,7 +141,7 @@ Cost: the owner's time, unpaid, on review and on job preparation, with no end da
 
 ## 16. Git hooks run the checks, through Husky
 
-28 December 2026. Proposed.
+28 December 2026. Agreed.
 
 Git hooks, kept in `.husky/` and installed by `npm install` through the `prepare` script, run the checks before work leaves a learner's machine. Before a commit, `lint-staged` runs ESLint and Prettier on the staged files only. On the message, commitlint holds the subject to Conventional Commits, which ekowatt already writes. Before a push, `npm run check` runs in full. No hook runs the tests before a commit, because decision 5 commits failing tests on purpose. Once the pre-push hook runs the check, the agent file's line about running it is shortened (decision 13).
 
